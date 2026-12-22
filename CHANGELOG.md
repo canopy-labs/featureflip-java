@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.16.1 — 2026-12-22
+
+### Added
+
+- A benchmark you can run from this repository: `./gradlew -q benchmarkEvaluation`. It times in-process flag evaluation on five flags, from a plain boolean to one gated on prerequisites, and prints the median and p99 for each. Results are at https://featureflip.io/docs/sdks/benchmarks/.
+
+### Changed
+
+- Jackson is now 2.23.1 (was 2.23.0).
+
 ## 2.16.0 — 2026-11-18
 
 ### Added

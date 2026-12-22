@@ -34,9 +34,9 @@ dependencies {
 
     // Micronaut is compile-only: the application already brings its own, and this
     // module is only ever added to one.
-    compileOnly(platform("io.micronaut.platform:micronaut-platform:4.10.24"))
+    compileOnly(platform("io.micronaut.platform:micronaut-platform:4.10.26"))
     compileOnly("io.micronaut:micronaut-inject")
-    annotationProcessor(platform("io.micronaut.platform:micronaut-platform:4.10.24"))
+    annotationProcessor(platform("io.micronaut.platform:micronaut-platform:4.10.26"))
     annotationProcessor("io.micronaut:micronaut-inject-java")
 
     // The tests run against the floor above unless java-sdk-ci's framework-compat job
@@ -44,13 +44,13 @@ dependencies {
     // Micronaut 5 needs). main stays compiled against the floor either way, so that job
     // proves the jar we publish loads on the newer major.
     testImplementation(platform(micronautTestVersion?.let { "io.micronaut.platform:micronaut-platform:$it" }
-        ?: "io.micronaut.platform:micronaut-platform:4.10.24"))
+        ?: "io.micronaut.platform:micronaut-platform:4.10.26"))
     testImplementation("io.micronaut:micronaut-inject")
     testImplementation("io.micronaut:micronaut-runtime")
     testAnnotationProcessor(platform(micronautTestVersion?.let { "io.micronaut.platform:micronaut-platform:$it" }
-        ?: "io.micronaut.platform:micronaut-platform:4.10.24"))
+        ?: "io.micronaut.platform:micronaut-platform:4.10.26"))
     testAnnotationProcessor("io.micronaut:micronaut-inject-java")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("com.squareup.okhttp3:mockwebserver3-junit5:5.5.1")

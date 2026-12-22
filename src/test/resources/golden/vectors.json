@@ -7420,6 +7420,670 @@
           "kind": "Fallthrough"
         }
       }
+    },
+    {
+      "id": "bench-boolean-flag",
+      "flagKey": "new-checkout",
+      "flags": [
+        {
+          "key": "new-checkout",
+          "version": 1,
+          "type": "Boolean",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "on",
+              "value": true
+            },
+            {
+              "key": "off",
+              "value": false
+            }
+          ],
+          "rules": [],
+          "fallthrough": {
+            "type": "Fixed",
+            "variation": "on"
+          },
+          "offVariation": "off",
+          "prerequisites": []
+        }
+      ],
+      "segments": [],
+      "context": {
+        "userId": "user-48213",
+        "attributes": {
+          "email": "dana@acme-corp.com",
+          "plan": "pro",
+          "seats": 12,
+          "country": "DE",
+          "region": "eu-central",
+          "appVersion": "4.1.7"
+        }
+      },
+      "expected": {
+        "variation": "on",
+        "value": true,
+        "reason": {
+          "kind": "Fallthrough"
+        }
+      }
+    },
+    {
+      "id": "bench-targeting-rules",
+      "flagKey": "pricing-page",
+      "flags": [
+        {
+          "key": "pricing-page",
+          "version": 1,
+          "type": "String",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "control",
+              "value": "control"
+            },
+            {
+              "key": "annual-first",
+              "value": "annual-first"
+            },
+            {
+              "key": "internal",
+              "value": "internal"
+            },
+            {
+              "key": "enterprise",
+              "value": "enterprise"
+            },
+            {
+              "key": "regional",
+              "value": "regional"
+            },
+            {
+              "key": "beta",
+              "value": "beta"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-internal-staff",
+              "priority": 0,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "email",
+                      "operator": "EndsWith",
+                      "values": [
+                        "@featureflip.io"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "internal"
+              },
+              "segmentKey": null
+            },
+            {
+              "id": "r-enterprise",
+              "priority": 1,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "plan",
+                      "operator": "Equals",
+                      "values": [
+                        "enterprise"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                },
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "seats",
+                      "operator": "GreaterThan",
+                      "values": [
+                        "100"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "enterprise"
+              },
+              "segmentKey": null
+            },
+            {
+              "id": "r-regional",
+              "priority": 2,
+              "conditionGroups": [
+                {
+                  "operator": "Or",
+                  "conditions": [
+                    {
+                      "attribute": "country",
+                      "operator": "In",
+                      "values": [
+                        "FR",
+                        "ES",
+                        "IT",
+                        "PT",
+                        "NL",
+                        "BE",
+                        "AT",
+                        "CH",
+                        "SE",
+                        "NO"
+                      ],
+                      "negate": false
+                    },
+                    {
+                      "attribute": "region",
+                      "operator": "Equals",
+                      "values": [
+                        "eu-west"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "regional"
+              },
+              "segmentKey": null
+            },
+            {
+              "id": "r-beta-app",
+              "priority": 3,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "appVersion",
+                      "operator": "SemverGreaterThan",
+                      "values": [
+                        "4.2.0"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "beta"
+              },
+              "segmentKey": null
+            },
+            {
+              "id": "r-paid-plans",
+              "priority": 4,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "plan",
+                      "operator": "In",
+                      "values": [
+                        "pro",
+                        "team"
+                      ],
+                      "negate": false
+                    },
+                    {
+                      "attribute": "email",
+                      "operator": "Contains",
+                      "values": [
+                        "@"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "annual-first"
+              },
+              "segmentKey": null
+            }
+          ],
+          "fallthrough": {
+            "type": "Fixed",
+            "variation": "control"
+          },
+          "offVariation": "control",
+          "prerequisites": []
+        }
+      ],
+      "segments": [],
+      "context": {
+        "userId": "user-48213",
+        "attributes": {
+          "email": "dana@acme-corp.com",
+          "plan": "pro",
+          "seats": 12,
+          "country": "DE",
+          "region": "eu-central",
+          "appVersion": "4.1.7"
+        }
+      },
+      "expected": {
+        "variation": "annual-first",
+        "value": "annual-first",
+        "reason": {
+          "kind": "RuleMatch",
+          "ruleId": "r-paid-plans"
+        }
+      }
+    },
+    {
+      "id": "bench-segment-match",
+      "flagKey": "usage-dashboard",
+      "flags": [
+        {
+          "key": "usage-dashboard",
+          "version": 1,
+          "type": "Boolean",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "on",
+              "value": true
+            },
+            {
+              "key": "off",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-blocked",
+              "priority": 0,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "country",
+                      "operator": "In",
+                      "values": [
+                        "KP",
+                        "IR",
+                        "SY"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "off"
+              },
+              "segmentKey": null
+            },
+            {
+              "id": "r-design-partners",
+              "priority": 1,
+              "conditionGroups": [],
+              "serve": {
+                "type": "Fixed",
+                "variation": "on"
+              },
+              "segmentKey": "design-partners"
+            }
+          ],
+          "fallthrough": {
+            "type": "Fixed",
+            "variation": "off"
+          },
+          "offVariation": "off",
+          "prerequisites": []
+        }
+      ],
+      "segments": [
+        {
+          "key": "design-partners",
+          "version": 1,
+          "conditions": [
+            {
+              "attribute": "plan",
+              "operator": "In",
+              "values": [
+                "pro",
+                "team",
+                "enterprise"
+              ],
+              "negate": false
+            },
+            {
+              "attribute": "country",
+              "operator": "In",
+              "values": [
+                "US",
+                "CA",
+                "GB",
+                "DE",
+                "AU"
+              ],
+              "negate": false
+            },
+            {
+              "attribute": "email",
+              "operator": "EndsWith",
+              "values": [
+                "@example.com"
+              ],
+              "negate": true
+            }
+          ],
+          "conditionLogic": "And"
+        }
+      ],
+      "context": {
+        "userId": "user-48213",
+        "attributes": {
+          "email": "dana@acme-corp.com",
+          "plan": "pro",
+          "seats": 12,
+          "country": "DE",
+          "region": "eu-central",
+          "appVersion": "4.1.7"
+        }
+      },
+      "expected": {
+        "variation": "on",
+        "value": true,
+        "reason": {
+          "kind": "RuleMatch",
+          "ruleId": "r-design-partners"
+        }
+      }
+    },
+    {
+      "id": "bench-percentage-rollout",
+      "flagKey": "search-backend",
+      "flags": [
+        {
+          "key": "search-backend",
+          "version": 1,
+          "type": "String",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "legacy",
+              "value": "legacy"
+            },
+            {
+              "key": "v2",
+              "value": "v2"
+            },
+            {
+              "key": "v3",
+              "value": "v3"
+            }
+          ],
+          "rules": [],
+          "fallthrough": {
+            "type": "Rollout",
+            "salt": "search-backend-2026",
+            "variations": [
+              {
+                "key": "legacy",
+                "weight": 50
+              },
+              {
+                "key": "v2",
+                "weight": 30
+              },
+              {
+                "key": "v3",
+                "weight": 20
+              }
+            ],
+            "bucketBy": "userId"
+          },
+          "offVariation": "legacy",
+          "prerequisites": []
+        }
+      ],
+      "segments": [],
+      "context": {
+        "userId": "user-48213",
+        "attributes": {
+          "email": "dana@acme-corp.com",
+          "plan": "pro",
+          "seats": 12,
+          "country": "DE",
+          "region": "eu-central",
+          "appVersion": "4.1.7"
+        }
+      },
+      "expected": {
+        "variation": "v3",
+        "value": "v3",
+        "reason": {
+          "kind": "Fallthrough"
+        }
+      }
+    },
+    {
+      "id": "bench-prerequisites",
+      "flagKey": "ai-summaries",
+      "flags": [
+        {
+          "key": "billing-v2",
+          "version": 1,
+          "type": "Boolean",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "on",
+              "value": true
+            },
+            {
+              "key": "off",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-paid",
+              "priority": 0,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "plan",
+                      "operator": "In",
+                      "values": [
+                        "pro",
+                        "team",
+                        "enterprise"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "on"
+              },
+              "segmentKey": null
+            }
+          ],
+          "fallthrough": {
+            "type": "Fixed",
+            "variation": "off"
+          },
+          "offVariation": "off",
+          "prerequisites": []
+        },
+        {
+          "key": "new-editor",
+          "version": 1,
+          "type": "Boolean",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "on",
+              "value": true
+            },
+            {
+              "key": "off",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-modern-app",
+              "priority": 0,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "appVersion",
+                      "operator": "SemverGreaterThan",
+                      "values": [
+                        "4.0.0"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "on"
+              },
+              "segmentKey": null
+            }
+          ],
+          "fallthrough": {
+            "type": "Fixed",
+            "variation": "off"
+          },
+          "offVariation": "off",
+          "prerequisites": [
+            {
+              "prerequisiteFlagKey": "billing-v2",
+              "expectedVariationKey": "on"
+            }
+          ]
+        },
+        {
+          "key": "ai-summaries",
+          "version": 1,
+          "type": "String",
+          "enabled": true,
+          "variations": [
+            {
+              "key": "off",
+              "value": "off"
+            },
+            {
+              "key": "gpt",
+              "value": "model-a"
+            },
+            {
+              "key": "local",
+              "value": "model-b"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r-internal-staff",
+              "priority": 0,
+              "conditionGroups": [
+                {
+                  "operator": "And",
+                  "conditions": [
+                    {
+                      "attribute": "email",
+                      "operator": "EndsWith",
+                      "values": [
+                        "@featureflip.io"
+                      ],
+                      "negate": false
+                    }
+                  ]
+                }
+              ],
+              "serve": {
+                "type": "Fixed",
+                "variation": "local"
+              },
+              "segmentKey": null
+            }
+          ],
+          "fallthrough": {
+            "type": "Rollout",
+            "salt": "ai-summaries-2026",
+            "variations": [
+              {
+                "key": "gpt",
+                "weight": 50
+              },
+              {
+                "key": "local",
+                "weight": 50
+              }
+            ],
+            "bucketBy": "userId"
+          },
+          "offVariation": "off",
+          "prerequisites": [
+            {
+              "prerequisiteFlagKey": "billing-v2",
+              "expectedVariationKey": "on"
+            },
+            {
+              "prerequisiteFlagKey": "new-editor",
+              "expectedVariationKey": "on"
+            }
+          ]
+        }
+      ],
+      "segments": [],
+      "context": {
+        "userId": "user-48213",
+        "attributes": {
+          "email": "dana@acme-corp.com",
+          "plan": "pro",
+          "seats": 12,
+          "country": "DE",
+          "region": "eu-central",
+          "appVersion": "4.1.7"
+        }
+      },
+      "expected": {
+        "variation": "local",
+        "value": "model-b",
+        "reason": {
+          "kind": "Fallthrough"
+        }
+      }
     }
   ],
   "coreContractVectors": [

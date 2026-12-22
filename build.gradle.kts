@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "io.featureflip"
-version = "2.16.0"
+version = "2.16.1"
 
 java {
     toolchain {
@@ -25,10 +25,10 @@ dependencies {
 
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.squareup.okhttp3:okhttp-sse:5.5.1")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1")
 
-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("com.squareup.okhttp3:mockwebserver3-junit5:5.5.1")
     testImplementation("org.assertj:assertj-core:3.27.7")
@@ -52,6 +52,16 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// In-process evaluator microbenchmark (not part of test/check/build):
+//   ./gradlew -q benchmarkEvaluation
+// Env: FEATUREFLIP_BENCH_WARMUP, FEATUREFLIP_BENCH_ITERATIONS.
+tasks.register<JavaExec>("benchmarkEvaluation") {
+    group = "verification"
+    description = "Runs the in-process flag-evaluation microbenchmark (JSON lines on stdout)."
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("io.featureflip.client.internal.EvaluationBenchmark")
 }
 
 centralPortal {
